@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "452300520028",
+    "project_id": "acenattyappchat",
+    "storage_bucket": "acenattyappchat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:452300520028:android:ea56bb0d218c44607d8499",
+        "android_client_info": {
+          "package_name": "com.chatapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8b7iHQshhtjTDybyzkEe9N6xyFFY4lBE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

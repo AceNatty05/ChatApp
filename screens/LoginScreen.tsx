@@ -1,0 +1,73 @@
+import React, { useState } from "react";
+import { View, Text, TextInput, Button, StyleSheet, Alert, ActivityIndicator, TouchableOpacity } from "react-native";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { RootStackParamList } from "../App";
+import { auth, signInWithEmailAndPassword } from "../firebase";
+
+type Props = NativeStackScreenProps<RootStackParamList, "Login">;
+
+export default function LoginScreen({ navigation }: Props) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    if (!email || !password) return Alert.alert("Error", "Isi email dan password!");
+    setLoading(true);
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (error: any) {
+      Alert.alert("Login Gagal", error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Aplikasi Chat PBP</Text>
+      <Text style={styles.subtitle}>Silakan Login</Text>
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+        keyboardType="email-address"
+      />
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
+
+      {loading ? (
+        <ActivityIndicator size="large" color="#0000ff" />
+      ) : (
+        <>
+          <Button title="Masuk (Login)" onPress={handleLogin} />
+          
+          <View style={styles.registerContainer}>
+            <Text>Belum punya akun? </Text>
+            <TouchableOpacity onPress={() => navigation.navigate("Register")}>
+              <Text style={styles.registerLink}>Daftar di sini</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: "center", padding: 20, backgroundColor: '#fff' },
+  title: { fontSize: 28, textAlign: "center", fontWeight: "bold", color: '#333' },
+  subtitle: { fontSize: 16, textAlign: "center", marginBottom: 30, color: '#666' },
+  input: { borderWidth: 1, padding: 12, borderRadius: 8, marginBottom: 15, borderColor: "#ccc" },
+  registerContainer: { flexDirection: 'row', justifyContent: 'center', marginTop: 20 },
+  registerLink: { color: 'blue', fontWeight: 'bold' }
+});
